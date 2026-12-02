@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CocktAIl FYS | Copiloto B2B de Canal Noturno e Margem (Inspiração HEINEKEN)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090D0B;
+      --surface: #111714;
+      --surface-elevated: #161F1A;
+      --border: #1D2722;
+      --border-strong: #2C3B33;
+      --lime: #A3E635;
+      --lime-dim: rgba(163, 230, 53, 0.12);
+      --amber: #F59E0B;
+      --amber-dim: rgba(245, 158, 11, 0.12);
+      --text: #F4F4F5;
+      --muted: #9CA3AF;
+      --danger: #F87171;
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background:
+        radial-gradient(900px 420px at 12% -6%, rgba(163, 230, 53, 0.08), transparent 60%),
+        radial-gradient(700px 360px at 92% 4%, rgba(245, 158, 11, 0.06), transparent 60%),
+        var(--bg);
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 13, 11, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-title .ai {
+      color: var(--lime);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .nav-links a.primary-anchor {
+      color: #090D0B;
+      background: var(--lime);
+      font-weight: 600;
+    }
+
+    .nav-links a.primary-anchor:hover {
+      background: #bef264;
+    }
+
+    /* Hero Strip */
+    .hero {
+      padding: 28px 0 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--lime);
+      background: var(--lime-dim);
+      border: 1px solid rgba(163, 230, 53, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero-copy {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 68ch;
+    }
+
+    .hero-copy strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .fact-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .fact-val {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--lime);
+    }
+
+    .fact-val.amber {
+      color: var(--amber);
+    }
+
+    .fact-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Main Simulator Workspace */
+    .section {
+      padding: 28px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .tag-estimate {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--amber);
+      background: var(--amber-dim);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .control-group {
+      margin-bottom: 18px;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+    }
+
+    .control-label span.hint {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      text-align: left;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: var(--font-sans);
+    }
+
+    .preset-btn:hover {
+      border-color: var(--border-strong);
+      background: #1a241f;
+    }
+
+    .preset-btn.active {
+      border-color: var(--lime);
+      background: var(--lime-dim);
+    }
+
+    .preset-name {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .preset-meta {
+      display: block;
+      font-size: 0.71rem;
+      color: var(--muted);
+    }
+
+    .toggle-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .toggle-btn {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      font-family: var(--font-sans);
+    }
+
+    .toggle-btn small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.69rem;
+      margin-top: 2px;
+      opacity: 0.85;
+    }
+
+    .toggle-btn.active {
+      border-color: var(--lime);
+      background: var(--lime-dim);
+      color: var(--text);
+    }
+
+    select,
+    input[type="number"] {
+      width: 100%;
+      background: #0B100D;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.85rem;
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    select:focus,
+    input[type="number"]:focus {
+      border-color: var(--lime);
+    }
+
+    .num-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    /* Output Area */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .tab-btn.active {
+      background: var(--lime);
+      color: #090D0B;
+      border-color: var(--lime);
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* KPIs & Bars */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+    }
+
+    .kpi-card.highlight {
+      border-color: rgba(163, 230, 53, 0.45);
+      background: linear-gradient(180deg, rgba(163, 230, 53, 0.08), var(--surface-elevated));
+    }
+
+    .kpi-card.amber {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.07), var(--surface-elevated));
+    }
+
+    .kpi-title {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-badge {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    .kpi-card.highlight .kpi-value,
+    .kpi-card.highlight .kpi-badge {
+      color: var(--lime);
+    }
+
+    .kpi-card.amber .kpi-value,
+    .kpi-card.amber .kpi-badge {
+      color: var(--amber);
+    }
+
+    .bar-box {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .bar-box-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .bar-row {
+      margin-bottom: 11px;
+    }
+
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      height: 11px;
+      background: #0B100D;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .two-col-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .subcard {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px;
+    }
+
+    .subcard h3 {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+    }
+
+    .subcard p,
+    .subcard li {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .subcard strong {
+      color: var(--text);
+    }
+
+    .sku-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .sku-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      background: #0D1310;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .sku-list li span.qty {
+      font-family: var(--font-mono);
+      color: var(--lime);
+      white-space: nowrap;
+    }
+
+    /* Drinks Grid */
+    .drinks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .drink-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drink-card.zero {
+      border-color: rgba(163, 230, 53, 0.45);
+    }
+
+    .drink-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drink-type {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      color: var(--amber);
+      background: var(--amber-dim);
+    }
+
+    .drink-card.zero .drink-type {
+      color: var(--lime);
+      background: var(--lime-dim);
+      border-color: rgba(163, 230, 53, 0.35);
+    }
+
+    .drink-time {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .drink-name {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      line-height: 1.25;
+    }
+
+    .drink-sku {
+      font-size: 0.79rem;
+      color: var(--lime);
+      font-weight: 600;
+    }
+
+    .drink-block {
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+
+    .drink-block strong {
+      color: var(--text);
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .drink-hook {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.79rem;
+      color: var(--text);
+    }
+
+    /* Pitch & Objection */
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .quote-box {
+      background: #0C120F;
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--lime);
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .quote-box.amber {
+      border-left-color: var(--amber);
+    }
+
+    .box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .box-title {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      color: var(--lime);
+    }
+
+    .quote-box.amber .box-title {
+      color: var(--amber);
+    }
+
+    .obj-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .mini-box {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .mini-box strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 3px;
+      font-size: 0.76rem;
+    }
+
+    /* Prompt Output */
+    pre.prompt-out {
+      background: #0B0F0D;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 15px;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      line-height: 1.55;
+      color: #E4E4E7;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 440px;
+      overflow-y: auto;
+    }
+
+    .btn-copy {
+      background: var(--lime);
+      color: #090D0B;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: background 0.15s ease;
+    }
+
+    .btn-copy:hover {
+      background: #bef264;
+    }
+
+    .btn-copy.secondary {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-copy.secondary:hover {
+      border-color: var(--lime);
+    }
+
+    /* Thesis Section */
+    .thesis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .thesis-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--lime);
+      margin-bottom: 6px;
+    }
+
+    .thesis-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .thesis-card p,
+    .thesis-card li {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .thesis-card ul {
+      margin-top: 8px;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .thesis-card strong {
+      color: var(--text);
+    }
+
+    /* Compliance & Footer */
+    .compliance-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0 36px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .footer-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .sim-grid,
+      .drinks-grid,
+      .thesis-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .kpi-grid,
+      .two-col-cards,
+      .compliance-grid,
+      .obj-meta,
+      .hero-facts,
+      .preset-grid,
+      .toggle-row,
+      .num-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-title">Cockt<span class="ai">AI</span>l FYS</div>
+        <div class="brand-sub">Metodologia e Copiloto B2B de Recrutamento Geracional no Canal Noturno · Inspiração HEINEKEN / FYS</div>
+      </div>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#simulador" class="primary-anchor">Simulador B2B</a>
+        <a href="#tese">Tese Comercial</a>
+        <a href="#compliance">Base &amp; Compliance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Bootcamp HEINEKEN · Copiloto de Vendas com IA</span>
+          <h1>Pegar o consumidor novo na noite para formar o comprador habitual de amanhã.</h1>
+          <p class="hero-copy">
+            Padarias somam volume relevante, mas hoje enfrentam hábito cristalizado em marcas tradicionais e baixa cobertura de vendas sem orçamento extra. Em <strong>bares, pubs e boates</strong>, o vendedor da <strong>HEINEKEN</strong> já entra toda semana no pedido de cerveja. O <strong>CocktAIl FYS</strong> arma esse vendedor com conta de margem no copo, carta expressa abaixo de 40 segundos (incluindo Mocktail Zero) e quebra de objeção B2B para colocar <strong>FYS</strong> rodando com custo comercial zero.
+          </p>
+        </div>
+        <div class="hero-facts">
+          <div class="fact-pill">
+            <div class="fact-val">0,9%</div>
+            <div class="fact-label">Participação atual da FYS nos 245 mil hl/ano de padarias</div>
+          </div>
+          <div class="fact-pill">
+            <div class="fact-val amber">R$ 3,19</div>
+            <div class="fact-label">Ticket médio referência/lata citado na live oficial</div>
+          </div>
+          <div class="fact-pill">
+            <div class="fact-val">48%</div>
+            <div class="fact-label">Consumidores buscando refrigerantes com menos açúcar</div>
+          </div>
+          <div class="fact-pill">
+            <div class="fact-val amber">15%</div>
+            <div class="fact-label">Fatia da linha Zero na FYS (segmento que mais cresce)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulador" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Simulador B2B de Visita ao Ponto de Venda</h2>
+          <p class="section-sub">Configure o perfil da casa, a estrutura do balcão e a objeção do dono para gerar o dossiê comercial da visita.</p>
+        </div>
+        <span class="tag-estimate">Margens e preços do bar = estimativas ilustrativas configuráveis</span>
+      </div>
+
+      <div class="sim-grid">
+        <aside class="panel" aria-label="Configuração do ponto de venda">
+          <div class="control-group">
+            <div class="control-label">
+              <span>1. Perfil da Casa (Presets)</span>
+              <span class="hint">Clique para carregar</span>
+            </div>
+            <div class="preset-grid" id="presetGrid">
+              <button type="button" class="preset-btn active" data-preset="boteco">
+                <span class="preset-name">Boteco Moderno</span>
+                <span class="preset-meta">Bairro · giro de mesa e chope</span>
+              </button>
+              <button type="button" class="preset-btn" data-preset="universitario">
+                <span class="preset-name">Bar Universitário</span>
+                <span class="preset-meta">Esquenta · copão e preço ágil</span>
+              </button>
+              <button type="button" class="preset-btn" data-preset="rooftop">
+                <span class="preset-name">Pub / Rooftop</span>
+                <span class="preset-meta">Carta enxuta e ticket maior</span>
+              </button>
+              <button type="button" class="preset-btn" data-preset="balada">
+                <span class="preset-name">Balada / Boate</span>
+                <span class="preset-meta">Pico noturno e velocidade</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>2. Estrutura Real de Balcão</span>
+            </div>
+            <div class="toggle-row" id="speedToggle">
+              <button type="button" class="toggle-btn active" data-speed="copeiro">
+                Copeiro Rápido
+                <small>Sem bartender · direto no copo &lt; 30s</small>
+              </button>
+              <button type="button" class="toggle-btn" data-speed="bartender">
+                Bartender Fixo
+                <small>Finalização ágil · &lt; 45s</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <label for="objectionSelect">3. Principal Objeção do Dono</label>
+            </div>
+            <select id="objectionSelect">
+              <option value="concorrente">Já tenho outra tônica / Coca / Guaraná na casa</option>
+              <option value="geladeira">Minha geladeira está lotada, não cabe mais uma marca</option>
+              <option value="desconhecida">Ninguém conhece nem pede FYS pelo nome</option>
+              <option value="bartender">Não tenho bartender caro para inventar drink</option>
+              <option value="margem">Refrigerante não dá margem; meu dinheiro é cerveja</option>
+              <option value="balada">Meu público só quer bebida alcoólica forte ou energético</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>4. Premissas Financeiras do Bar</span>
+              <span class="hint">Editável em R$</span>
+            </div>
+            <div class="num-grid">
+              <div class="field">
+                <label for="canCost">Custo lata FYS (ref.)</label>
+                <input type="number" id="canCost" step="0.05" min="1" value="3.19" />
+              </div>
+              <div class="field">
+                <label for="pureCanPrice">Venda lata pura</label>
+                <input type="number" id="pureCanPrice" step="0.50" min="3" value="8.00" />
+              </div>
+              <div class="field">
+                <label for="drinkPrice">Venda Drink c/ FYS (+18)</label>
+                <input type="number" id="drinkPrice" step="1.00" min="10" value="28.00" />
+              </div>
+              <div class="field">
+                <label for="drinkExtraCost">Insumos extras drink</label>
+                <input type="number" id="drinkExtraCost" step="0.50" min="1" value="6.50" />
+              </div>
+              <div class="field">
+                <label for="mocktailPrice">Venda Mocktail Zero</label>
+                <input type="number" id="mocktailPrice" step="1.00" min="8" value="18.00" />
+              </div>
+              <div class="field">
+                <label for="mocktailExtraCost">Gelo/fruta mocktail</label>
+                <input type="number" id="mocktailExtraCost" step="0.25" min="0" value="1.80" />
+              </div>
+              <div class="field full">
+                <label for="weeklyCans">Giro semanal estimado (latas/semana na casa)</label>
+                <input type="number" id="weeklyCans" step="12" min="12" value="96" />
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="panel">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="margin">Conta de Caixa &amp; Pedido</button>
+            <button type="button" class="tab-btn" data-tab="drinks">Plus: Carta Expressa (&lt; 40s)</button>
+            <button type="button" class="tab-btn" data-tab="pitch">Pitch 45s &amp; Objeção B2B</button>
+            <button type="button" class="tab-btn" data-tab="prompt">Prompt Pronto (Claude/Gemini)</button>
+          </div>
+
+          <!-- Tab 1: Margin & Initial Order -->
+          <div class="tab-pane active" id="tab-margin">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-title">Lucro bruto · Lata pura fechada</div>
+                <div class="kpi-value" id="kpiPure">R$ 4,81</div>
+                <span class="kpi-badge" id="kpiPurePct">Margem 60,1%</span>
+              </div>
+              <div class="kpi-card amber">
+                <div class="kpi-title">Lucro bruto · Drink com FYS (+18)</div>
+                <div class="kpi-value" id="kpiDrink">R$ 18,31</div>
+                <span class="kpi-badge" id="kpiDrinkMult">3,8x vs. lata pura</span>
+              </div>
+              <div class="kpi-card highlight">
+                <div class="kpi-title">Lucro bruto · Mocktail FYS Zero</div>
+                <div class="kpi-value" id="kpiMocktail">R$ 13,01</div>
+                <span class="kpi-badge" id="kpiMocktailMult">2,7x vs. lata pura</span>
+              </div>
+            </div>
+
+            <div class="bar-box">
+              <div class="bar-box-title">
+                <span>Comparativo de lucro bruto por lata consumida no balcão</span>
+                <span style="color: var(--muted); font-weight: 400; font-size: 0.76rem;">Custo da lata + insumos já descontados (estimativa configurável)</span>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>Lata pura na geladeira</span>
+                  <strong id="barPureVal">R$ 4,81</strong>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" id="barPureFill" style="width: 26%; background: #6B7280;"></div>
+                </div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>Mocktail FYS Zero (monetiza quem não bebe na mesa)</span>
+                  <strong id="barMocktailVal" style="color: var(--lime);">R$ 13,01</strong>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" id="barMocktailFill" style="width: 71%; background: var(--lime);"></div>
+                </div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>Drink com FYS (+18 · copo com destilado padrão da casa)</span>
+                  <strong id="barDrinkVal" style="color: var(--amber);">R$ 18,31</strong>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" id="barDrinkFill" style="width: 100%; background: var(--amber);"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="two-col-cards">
+              <div class="subcard">
+                <h3>Impacto Mensal Projetado (4 semanas)</h3>
+                <p id="monthlyProjectionText"></p>
+                <div style="margin-top: 10px; padding: 10px; border-radius: 8px; background: #0D1310; border: 1px solid var(--border); font-size: 0.79rem; color: var(--muted);">
+                  <strong style="color: var(--lime);">Regra do vendedor:</strong> Mix simulado de 45% em drinks (+18), 30% em Mocktail Zero e 25% em lata pura. Valores ilustrativos editáveis ao lado para bater com o cardápio real do cliente.
+                </div>
+              </div>
+              <div class="subcard">
+                <h3>Pedido Inicial Recomendado (Teste de 15 Dias)</h3>
+                <p id="starterSummary"></p>
+                <ul class="sku-list" id="starterSkuList"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Drinks -->
+          <div class="tab-pane" id="tab-drinks">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap;">
+              <p style="font-size: 0.85rem; color: var(--muted);" id="drinksRuleNotice"></p>
+              <span class="tag-estimate" style="color: var(--lime); background: var(--lime-dim); border-color: rgba(163, 230, 53, 0.3);">+18 para alcoólicos · Zero marcas concorrentes de destilado</span>
+            </div>
+            <div class="drinks-grid" id="drinksGrid"></div>
+          </div>
+
+          <!-- Tab 3: Pitch & Objection -->
+          <div class="tab-pane" id="tab-pitch">
+            <div class="stack">
+              <div class="quote-box">
+                <div class="box-head">
+                  <span class="box-title">Pitch de 45 Segundos (Junto com o Pedido de Cerveja)</span>
+                  <button type="button" class="btn-copy secondary" id="copyPitchBtn">Copiar Pitch</button>
+                </div>
+                <p id="pitchText"></p>
+              </div>
+
+              <div class="quote-box amber">
+                <div class="box-head">
+                  <span class="box-title" id="objTitle">Resposta à Objeção Selecionada</span>
+                </div>
+                <p id="objAnswer"></p>
+                <div class="obj-meta">
+                  <div class="mini-box">
+                    <strong>O que o dono realmente teme</strong>
+                    <span id="objFear"></span>
+                  </div>
+                  <div class="mini-box">
+                    <strong>Fechamento de baixo risco</strong>
+                    <span id="objClose"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quote-box">
+                <div class="box-head">
+                  <span class="box-title">Peça Pronta de PDV (Display de Mesa / Lousa — Tom FYS)</span>
+                  <button type="button" class="btn-copy secondary" id="copyPdvBtn">Copiar Texto PDV</button>
+                </div>
+                <p id="pdvCopyText"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Dynamic Prompt -->
+          <div class="tab-pane" id="tab-prompt">
+            <div class="box-head" style="margin-bottom: 10px;">
+              <div>
+                <h3 style="font-family: var(--font-display); font-size: 0.98rem;">Prompt Contextualizado Pronto para Claude ou Gemini</h3>
+                <p style="font-size: 0.8rem; color: var(--muted);">Reflete em tempo real o perfil da casa, a estrutura do balcão, a objeção e as premissas digitadas.</p>
+              </div>
+              <button type="button" class="btn-copy" id="copyPromptBtn">Copiar Prompt</button>
+            </div>
+            <pre class="prompt-out" id="promptOutput"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tese" class="section" style="border-top: 1px solid var(--border);">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Por Que Atacar Bares e Boates Antes de Disputar Só a Padaria</h2>
+          <p class="section-sub">Sequenciamento de canal usando fatos oficiais da live da FYS/HEINEKEN somados à realidade econômica do ponto de venda.</p>
+        </div>
+      </div>
+      <div class="thesis-grid">
+        <article class="thesis-card">
+          <div class="step-num">01 / REALIDADE ATUAL DA LIVE</div>
+          <h3>O Bloqueio Estrutural nas 72 Mil Padarias</h3>
+          <p>Na live oficial, o time de Trade Marketing mostrou o tamanho do subcanal e o motivo real da baixa cobertura:</p>
+          <ul>
+            <li><strong>245–246 mil hl/ano</strong> em refrigerante lata sem cola, mas <strong>0,9% de participação</strong> de FYS.</li>
+            <li><strong>72.000 padarias</strong> (15.000 em SP) sem força de vendas paralela dedicada e sem orçamento para visita diária.</li>
+            <li>O vendedor da <strong>HEINEKEN</strong> foca onde gira cerveja (bares e baladas), além de enfrentar hábito antigo do consumidor diurno.</li>
+          </ul>
+        </article>
+        <article class="thesis-card">
+          <div class="step-num">02 / ESTRATÉGIA COCKTAIL FYS</div>
+          <h3>Recrutamento Geracional com Custo Zero</h3>
+          <p>Em vez de tentar montar equipe cara para padaria primeiro, o ataque começa onde o vendedor já está dentro toda semana:</p>
+          <ul>
+            <li><strong>Zero custo comercial extra:</strong> o vendedor já visita bares, pubs, esquentas e boates para tirar pedido de cerveja.</li>
+            <li><strong>Público jovem aberto:</strong> 48% procuram menos açúcar e a linha Zero cresce mais rápido — o jovem prova no drink e no mocktail.</li>
+            <li><strong>Margem multiplicada:</strong> a lata (~R$ 3,19 ref.) deixa de brigar por centavos na geladeira e sustenta copos de alta margem.</li>
+          </ul>
+        </article>
+        <article class="thesis-card">
+          <div class="step-num">03 / EFEITO VOLANTE</div>
+          <h3>Formar o Jovem Hoje para Puxar o Dia Amanhã</h3>
+          <p>A experiência paga no canal noturno cria memória de marca para o varejo diurno:</p>
+          <ul>
+            <li><strong>Experimentação financiada pelo próprio giro:</strong> o cliente paga para provar <strong>FYS</strong> no drink de sexta à noite.</li>
+            <li><strong>Memória de lata e sabor:</strong> Guaraná da Amazônia, Limão Siciliano, Laranja-Pera (10% suco) e Tônica viram referência familiar.</li>
+            <li><strong>Retorno para a padaria:</strong> o consumidor jovem já recrutado reconhece e pede <strong>FYS</strong> durante a semana no balcão da padaria.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="compliance" class="section" style="border-top: 1px solid var(--border);">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Separação de Fontes, Dados e Compliance de Marca</h2>
+          <p class="section-sub">Rastreabilidade clara entre o que veio da base oficial e o que é simulação operacional.</p>
+        </div>
+      </div>
+      <div class="compliance-grid">
+        <div class="panel">
+          <h3 style="font-family: var(--font-display); font-size: 1rem; margin-bottom: 10px; color: var(--lime);">Fatos Verificados na Live Oficial (HEINEKEN / FYS)</h3>
+          <ul style="padding-left: 18px; font-size: 0.84rem; color: var(--muted); display: flex; flex-direction: column; gap: 6px;">
+            <li>Lançada em 2019 e relançada em 2021 exclusivamente em lata de 350 ml (<em>single serve</em>, redução de plástico).</li>
+            <li>Sabores sem cola: Guaraná da Amazônia (líder de vendas, Regular e Zero), Limão Siciliano (Regular e Zero), Laranja-Pera (10% de suco vs. 2,5% da média) e Tônica Limão Siciliano (Regular 45% menos açúcar e Zero).</li>
+            <li>Versões regulares com 50% menos açúcar (45% na Tônica); 48% dos consumidores buscam menos açúcar; Zero já soma 15% do volume.</li>
+            <li>Ticket médio citado: R$ 3,19/lata. Cobertura acima de 70% do consumo nacional (fora Região Norte), destaque em BA, RS, PR e MG.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3 style="font-family: var(--font-display); font-size: 1rem; margin-bottom: 10px; color: var(--amber);">Travas de Segurança &amp; Premissas Configuráveis</h3>
+          <ul style="padding-left: 18px; font-size: 0.84rem; color: var(--muted); display: flex; flex-direction: column; gap: 6px;">
+            <li><strong>Zero dado interno inventado:</strong> preços de venda no bar, CMV adicional e lucro mensal são estimativas ilustrativas editáveis no painel.</li>
+            <li><strong>Destilados genéricos:</strong> as cartas citam gin, vodka ou cachaça prata sem promover marcas específicas concorrentes.</li>
+            <li><strong>Inclusão do Mocktail Zero:</strong> toda configuração gera obrigatoriamente uma receita sem álcool para não consumidores e motoristas.</li>
+            <li><strong>Consumo responsável (+18):</strong> receitas alcoólicas destinam-se exclusivamente a adultos maiores de 18 anos.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-box">
+      <div>
+        <strong>CocktAIl FYS</strong> · Projeto de portfólio para o Bootcamp <strong>HEINEKEN</strong> — Inteligência Artificial Aplicada a Vendas (DIO).<br />
+        Desenvolvido por Hamilton de Oliveira Castro. Base conceitual inspirada em material público educacional da live <strong>FYS</strong> / <strong>HEINEKEN</strong>.
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--lime);">
+        +18 · Se beber, não dirija · Opção FYS Zero disponível
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const PRESETS = {
+        boteco: {
+          label: 'Boteco Moderno / Bar de Bairro',
+          canCost: 3.19,
+          pureCanPrice: 8.00,
+          drinkPrice: 27.00,
+          drinkExtraCost: 6.00,
+          mocktailPrice: 17.00,
+          mocktailExtraCost: 1.50,
+          weeklyCans: 96,
+          speed: 'copeiro',
+          objection: 'geladeira',
+          starterSummary: 'Entrada enxuta (6 fardos / 72 latas para 15 dias) aproveitando prateleira baixa do balcão sem disputar porta de cerveja:',
+          starterSkus: [
+            { name: 'FYS Guaraná da Amazônia (Regular)', qty: '2 fardos (24 latas)' },
+            { name: 'FYS Laranja-Pera (10% suco)', qty: '2 fardos (24 latas)' },
+            { name: 'FYS Tônica Limão Siciliano Zero', qty: '2 fardos (24 latas)' }
+          ],
+          pdvCopy: 'Não somos o refri nº 1 da geladeira — e tudo bem. Só que no seu copo com gelo a história muda: peça o Combinado de Laranja-Pera (10% de suco de verdade) ou o Siciliano Zero se você está segurando a onda hoje. (+18 para versões com álcool · Se beber, não dirija)'
+        },
+        universitario: {
+          label: 'Bar Universitário / Esquenta',
+          canCost: 3.19,
+          pureCanPrice: 7.00,
+          drinkPrice: 22.00,
+          drinkExtraCost: 5.00,
+          mocktailPrice: 14.00,
+          mocktailExtraCost: 1.20,
+          weeklyCans: 144,
+          speed: 'copeiro',
+          objection: 'balada',
+          starterSummary: 'Foco em copão leve com menos açúcar e giro rápido de esquema universitário (8 fardos / 96 latas para 15 dias):',
+          starterSkus: [
+            { name: 'FYS Guaraná da Amazônia (Regular e Zero)', qty: '4 fardos (48 latas)' },
+            { name: 'FYS Limão Siciliano (Regular e Zero)', qty: '4 fardos (48 latas)' }
+          ],
+          pdvCopy: 'Sobreviveu à aula das 7h e aos boletos da semana? Pede o Copão Amazônia Leve ou o Limão Siciliano Zero com hortelã (50% menos açúcar para não pesar o rolê). Não é o refri famoso de sempre, é do grupo HEINEKEN mesmo. (+18 para versões com álcool · Opção Zero disponível)'
+        },
+        rooftop: {
+          label: 'Pub / Gastrobar / Rooftop',
+          canCost: 3.19,
+          pureCanPrice: 10.00,
+          drinkPrice: 36.00,
+          drinkExtraCost: 8.50,
+          mocktailPrice: 22.00,
+          mocktailExtraCost: 2.20,
+          weeklyCans: 120,
+          speed: 'bartender',
+          objection: 'concorrente',
+          starterSummary: 'Curadoria cítrica e Zero para multiplicar ticket de carta sem estoque caro de xaropes (8 fardos / 96 latas para 15 dias):',
+          starterSkus: [
+            { name: 'FYS Tônica Limão Siciliano (Regular + Zero)', qty: '4 fardos (48 latas)' },
+            { name: 'FYS Laranja-Pera (10% suco)', qty: '2 fardos (24 latas)' },
+            { name: 'FYS Limão Siciliano Zero', qty: '2 fardos (24 latas)' }
+          ],
+          pdvCopy: 'Carta curta de drinks que não pede desculpa: Tônica com toque de Limão Siciliano (45% menos açúcar) no seu gin ou na versão Espresso Zero para fechar a noite sem ressaca de açúcar. (+18 para versões com álcool · Se beber, não dirija)'
+        },
+        balada: {
+          label: 'Balada / Casa Noturna',
+          canCost: 3.19,
+          pureCanPrice: 11.00,
+          drinkPrice: 34.00,
+          drinkExtraCost: 7.50,
+          mocktailPrice: 20.00,
+          mocktailExtraCost: 1.80,
+          weeklyCans: 240,
+          speed: 'copeiro',
+          objection: 'margem',
+          starterSummary: 'Giro de pico de pista com foco em velocidade abaixo de 30s e linha Zero (12 fardos / 144 latas para 15 dias):',
+          starterSkus: [
+            { name: 'FYS Tônica Limão Siciliano Zero', qty: '4 fardos (48 latas)' },
+            { name: 'FYS Limão Siciliano Zero', qty: '4 fardos (48 latas)' },
+            { name: 'FYS Guaraná da Amazônia', qty: '4 fardos (48 latas)' }
+          ],
+          pdvCopy: 'Pista cheia, zero paciência para fila de bar: Gin Tônica Siciliana em 25 segundos ou Boost Amazônia Zero para aguentar o rolê até o fim sem sair no prejuízo. (+18 para versões com álcool · Opção Zero disponível · Se beber, não dirija)'
+        }
+      };
+
+      const RECIPES = {
+        boteco: {
+          copeiro: [
+            {
+              type: 'Alcoólico Rápido (+18)',
+              zero: false,
+              time: '25s · direto no copo',
+              name: 'Laranja-Pera de Balcão',
+              sku: 'FYS Laranja-Pera (10% suco · 50% menos açúcar)',
+              ingredients: 'Gelo cheio no copo longo + 50 ml de vodka ou cachaça prata genérica + 1 lata de FYS Laranja-Pera + 1 fatia de laranja.',
+              steps: 'Encha o copo com gelo, adicione a dose e complete devagar com FYS Laranja-Pera (os 10% de suco já dão cor e aroma naturais sem espremer fruta).',
+              hook: 'Substitui drinks demorados de fruta sem sujar liquidificador nem contratar bartender.'
+            },
+            {
+              type: 'Alcoólico Rápido (+18)',
+              zero: false,
+              time: '25s · direto no copo',
+              name: 'Tônica Siciliana Direta',
+              sku: 'FYS Tônica com toque de Limão Siciliano',
+              ingredients: 'Gelo cheio + 50 ml de gin genérico + 1 lata de FYS Tônica Limão Siciliano + meia rodela de limão.',
+              steps: 'Coloque gelo e gin no copo, complete com a lata gelada e dê uma mexida leve com a colher.',
+              hook: 'O toque cítrico já vem na lata e corta custo de xarope saborizado no estoque.'
+            },
+            {
+              type: 'Mocktail Zero Obrigatório',
+              zero: true,
+              time: '20s · zero álcool',
+              name: 'Siciliano Zero de Mesa',
+              sku: 'FYS Limão Siciliano Zero',
+              ingredients: 'Copo alto com muito gelo + 1 lata de FYS Limão Siciliano Zero + rodela de limão e folha de hortelã.',
+              steps: 'Amasse levemente a hortelã na mão, jogue no gelo, complete com FYS Limão Siciliano Zero e finalize com o limão.',
+              hook: 'Captura o cliente da mesa que não bebe álcool hoje e pagaria só R$ 7 em água com gás.'
+            }
+          ],
+          bartender: [
+            {
+              type: 'Alcoólico Ágil (+18)',
+              zero: false,
+              time: '35s · finalização aromática',
+              name: 'Spritz Laranja-Pera da Casa',
+              sku: 'FYS Laranja-Pera (10% suco · 50% menos açúcar)',
+              ingredients: 'Gelo em taça ou copo bojo + 60 ml de espumante seco genérico + 20 ml de destilado claro + completar com FYS Laranja-Pera + zest de laranja.',
+              steps: 'Monte diretamente no copo resfriado, mexa uma vez de baixo para cima e perfume a borda com casca de laranja.',
+              hook: 'Aproveita os 10% de suco da FYS para entregar cor de aperitivo de alto ticket com CMV baixo.'
+            },
+            {
+              type: 'Alcoólico Ágil (+18)',
+              zero: false,
+              time: '35s · finalização aromática',
+              name: 'Amazônia Highball Cítrico',
+              sku: 'FYS Guaraná da Amazônia (líder · 50% menos açúcar)',
+              ingredients: 'Gelo cristal + 50 ml de cachaça prata ou destilado envelhecido leve + 15 ml de suco de limão fresco + FYS Guaraná da Amazônia.',
+              steps: 'Sirva o destilado e o limão sobre gelo, complete com FYS Guaraná da Amazônia e decore com casca de limão.',
+              hook: 'Usa o sabor mais vendido da marca em um copo familiar com menos doçura enjoativa.'
+            },
+            {
+              type: 'Mocktail Zero Obrigatório',
+              zero: true,
+              time: '30s · zero álcool',
+              name: 'Tônica Zero Espresso',
+              sku: 'FYS Tônica Limão Siciliano Zero',
+              ingredients: 'Copo longo com gelo grande + 1 lata de FYS Tônica Zero + 1 dose curta (35 ml) de café espresso frio ou recém-tirado.',
+              steps: 'Despeje a Tônica Zero até 2/3 do copo e derrame o espresso devagar sobre o gelo para formar camadas visuais.',
+              hook: 'Drink sem álcool de apelo visual alto para quem quer alternar bebida na mesa.'
+            }
+          ]
+        },
+        universitario: {
+          copeiro: [
+            {
+              type: 'Alcoólico Rápido (+18)',
+              zero: false,
+              time: '20s · direto no copo',
+              name: 'Copão Amazônia Leve',
+              sku: 'FYS Guaraná da Amazônia (50% menos açúcar)',
+              ingredients: 'Copo 500 ml cheio de gelo + 50 ml de destilado claro genérico + 1 lata de FYS Guaraná da Amazônia + banda de limão espremida.',
+              steps: 'Gelo no copo, dose, esprema o limão por cima e complete com a lata gelada.',
+              hook: 'Entrega o formato copão que o universitário já compra, com metade do açúcar dos refrigerantes comuns.'
+            },
+            {
+              type: 'Alcoólico Rápido (+18)',
+              zero: false,
+              time: '25s · direto no copo',
+              name: 'Mule Direto de Balcão',
+              sku: 'FYS Limão Siciliano (50% menos açúcar)',
+              ingredients: 'Copo alto com gelo + 50 ml de vodka genérica + 1 lata de FYS Limão Siciliano + rodela de limão.',
+              steps: 'Dose sobre o gelo e completar com FYS Limão Siciliano; mexer 1 segundo com canudo ou bailarina.',
+              hook: 'Alternativa rápida de baixo custo quando a casa não quer operar espuma de gengibre no pico.'
+            },
+            {
+              type: 'Mocktail Zero Obrigatório',
+              zero: true,
+              time: '20s · zero álcool',
+              name: 'Boost Amazônia Zero',
+              sku: 'FYS Guaraná da Amazônia Zero',
+              ingredients: 'Copo com muito gelo + 1 lata de FYS Guaraná da Amazônia Zero + 2 fatias de limão + folha de hortelã.',
+              steps: 'Coloque o limão no gelo, complete com a lata Zero e finalize com hortelã batida na palma da mão.',
+              hook: 'Pega o estudante em semana de prova, atleta ou motorista da turma sem deixar ele só na água.'
+            }
+          ],
+          bartender: [
+            {
+              type: 'Alcoólico Ágil (+18)',
+              zero: false,
+              time: '35s · montagem limpa',
+              name: 'Siciliano Mule Express',
+              sku: 'FYS Limão Siciliano (50% menos açúcar)',
+              ingredients: 'Gelo moído ou em cubos + 50 ml de vodka genérica + 10 ml de suco de limão + FYS Limão Siciliano + raspas de limão.',
+              steps: 'Misture vodka e suco no gelo, complete com FYS Limão Siciliano e finalize com raspas cítricas.',
+              hook: 'Alta margem por copo com aparência de carta assinada e custo baixo de insumo.'
+            },
+            {
+              type: 'Alcoólico Ágil (+18)',
+              zero: false,
+              time: '35s · montagem limpa',
+              name: 'Tropical Pera & Vodka',
+              sku: 'FYS Laranja-Pera (10% suco)',
+              ingredients: 'Gelo cheio + 50 ml de vodka genérica + FYS Laranja-Pera + 1 ramo pequeno de hortelã.',
+              steps: 'Monte direto no copo longo, mexa suavemente para preservar o gás e decore com hortelã.',
+              hook: 'Cor natural vibrante que chama atenção nas mesas e atrai novo pedido visual.'
+            },
+            {
+              type: 'Mocktail Zero Obrigatório',
+              zero: true,
+              time: '30s · zero álcool',
+              name: 'Amazônia Spritz Zero',
+              sku: 'FYS Guaraná da Amazônia Zero',
+              ingredients: 'Gelo + FYS Guaraná da Amazônia Zero + rodela de laranja + toque de limão siciliano.',
+              steps: 'Sirva bem gelado em copo largo com as rodelas cítricas pressionadas contra a parede do copo.',
+              hook: 'Aparência de drink de verdade com zero álcool e zero açúcar.'
+            }
+          ]
+        },
+        rooftop: {
+          copeiro: [
+            {
+              type: 'Alcoólico Rápido (+18)',
+              zero: false,
+              time: '25s · direto no copo',
+              name: 'Gin Tônica Siciliana Zero',
+              sku: 'FYS Tônica Limão Siciliano Zero (45% menos açúcar na regular / Zero)',
+              ingredients: 'Taça ou copo alto com gelo + 50 ml de gin genérico + 1 lata de FYS Tônica Limão Siciliano Zero + meia rodela de limão siciliano.',
+              steps: 'Gire o gelo no copo, adicione o gin e deslize a Tônica Zero gelada pela lateral para manter a carbonatação.',
+              hook: 'Atende exatamente o público de rooftop atento a calorias e redução de açúcar.'
+            },
+            {
+              type: 'Alcoólico Rápido (+18)',
+              zero: false,
+              time: '25s · direto no copo',
+              name: 'Pera Aperitivo Rápido',
+              sku: 'FYS Laranja-Pera (10% suco · 4x a média do mercado)',
+              ingredients: 'Gelo + 70 ml de espumante seco genérico + 1 lata de FYS Laranja-Pera + fatia de laranja.',
+              steps: 'Misture os dois líquidos diretamente no gelo e finalize com a fatia cítrica.',
+              hook: 'Entrega drink refrescante de fim de tarde sem precisar preparar purê nem xarope.'
+            },
+            {
+              type: 'Mocktail Zero Obrigatório',
+              zero: true,
+              time: '25s · zero álcool',
+              name: 'Tônica Siciliana Botânica Zero',
+              sku: 'FYS Tônica Limão Siciliano Zero',
+              ingredients: 'Taça grande com gelo + 1 lata de FYS Tônica Zero + 1 ramo de alecrim + rodela de laranja.',
+              steps: 'Bata o alecrim levemente na mão para soltar aroma, coloque no gelo com a laranja e complete com a Tônica Zero.',
+              hook: 'Vira item fixo de cardápio a R$ 20+ com custo baixíssimo e lucro bruto acima de R$ 15.'
+            }
+          ],
+          bartender: [
+            {
+              type: 'Alcoólico Ágil (+18)',
+              zero: false,
+              time: '40s · execução de carta',
+              name: 'Siciliano & Alecrim G&T',
+              sku: 'FYS Tônica com toque de Limão Siciliano',
+              ingredients: 'Taça resfriada com cubos grandes + 50 ml de gin genérico + FYS Tônica Limão Siciliano + ramo de alecrim + casca de limão siciliano.',
+              steps: 'Resfrie a taça, dose o gin, complete com a Tônica mantendo o gás e finalize com óleos da casca de limão e alecrim.',
+              hook: 'Menos 45% de açúcar que tônicas tradicionais, destacando o botânico do gin sem mascarar.'
+            },
+            {
+              type: 'Alcoólico Ágil (+18)',
+              zero: false,
+              time: '40s · execução de carta',
+              name: 'Sunset Laranja-Pera Spritz',
+              sku: 'FYS Laranja-Pera (10% suco · 50% menos açúcar)',
+              ingredients: 'Gelo + 60 ml de espumante seco genérico + 25 ml de destilado claro + FYS Laranja-Pera + meia lua de laranja desidratada ou fresca.',
+              steps: 'Monte em ordem crescente de densidade diretamente no gelo e mexa uma única volta.',
+              hook: 'Os 10% de suco dão corpo de drink autoral com agilidade de serviço em salão cheio.'
+            },
+            {
+              type: 'Mocktail Zero Obrigatório',
+              zero: true,
+              time: '35s · zero álcool',
+              name: 'Cold Brew Tonic Siciliano Zero',
+              sku: 'FYS Tônica Limão Siciliano Zero',
+              ingredients: 'Gelo grande + 1 lata de FYS Tônica Zero + 40 ml de café espresso ou extração a frio + zest de limão.',
+              steps: 'Sirva a Tônica Zero no gelo, despeje o café suavemente sobre um cubo e finalize com zest cítrico.',
+              hook: 'Assinatura sem álcool que valoriza o cardápio de rooftop e captura quem evita álcool na noite.'
+            }
+          ]
+        },
+        balada: {
+          copeiro: [
+            {
+              type: 'Alcoólico Rápido (+18)',
+              zero: false,
+              time: '20s · alta rotação',
+              name: 'G&T Siciliano Pista Zero',
+              sku: 'FYS Tônica Limão Siciliano Zero',
+              ingredients: 'Copo resistente de pista cheio de gelo + 50 ml de gin genérico + 1 lata de FYS Tônica Limão Siciliano Zero.',
+              steps: 'Gelo até a boca, dose no dosador, abrir a lata na hora e completar em 20 segundos.',
+              hook: 'Mantém a fila da pista andando e reduz reclamação de drink doce demais.'
+            },
+            {
+              type: 'Alcoólico Rápido (+18)',
+              zero: false,
+              time: '20s · alta rotação',
+              name: 'Amazônia Highball de Pista',
+              sku: 'FYS Guaraná da Amazônia (líder de vendas)',
+              ingredients: 'Copo cheio de gelo + 50 ml de vodka ou destilado claro genérico + 1 lata de FYS Guaraná da Amazônia + espremida rápida de limão.',
+              steps: 'Montagem direta no copo em 2 movimentos; entregar com a lata ao lado se o formato da casa for combo.',
+              hook: 'Escoa volume alto com o sabor mais aceito pelo público jovem noturno.'
+            },
+            {
+              type: 'Mocktail Zero Obrigatório',
+              zero: true,
+              time: '15s · zero álcool',
+              name: 'Siciliano Zero Driver',
+              sku: 'FYS Limão Siciliano Zero',
+              ingredients: 'Copo longo com gelo + 1 lata de FYS Limão Siciliano Zero + 1 rodela de limão.',
+              steps: 'Servir direto no gelo com limão para ter cara de copo de festa, não de latinha na mão.',
+              hook: 'Faz o motorista da turma e quem está pausando o álcool consumirem ticket de bar, não só água.'
+            }
+          ],
+          bartender: [
+            {
+              type: 'Alcoólico Ágil (+18)',
+              zero: false,
+              time: '30s · serviço de pista',
+              name: 'Neon Siciliano & Vodka',
+              sku: 'FYS Limão Siciliano (50% menos açúcar)',
+              ingredients: 'Gelo + 50 ml de vodka genérica + FYS Limão Siciliano + 15 ml de água com gás ou toque de limão fresco + hortelã.',
+              steps: 'Montagem rápida direta no copo com toque aromático de hortelã batida.',
+              hook: 'Refrescância seca de alta aceitação para pista quente com giro contínuo.'
+            },
+            {
+              type: 'Alcoólico Ágil (+18)',
+              zero: false,
+              time: '30s · serviço de pista',
+              name: 'Citrus Pera Vodka',
+              sku: 'FYS Laranja-Pera (10% suco)',
+              ingredients: 'Gelo cheio + 50 ml de vodka genérica + FYS Laranja-Pera + fatia de laranja.',
+              steps: 'Dose sobre o gelo, complete com Laranja-Pera gelada e sirva imediatamente.',
+              hook: 'Substitui sucos caros de caixinha que estragam ou azedam no fim da madrugada.'
+            },
+            {
+              type: 'Mocktail Zero Obrigatório',
+              zero: true,
+              time: '25s · zero álcool',
+              name: 'Amazônia Tonic Zero',
+              sku: 'FYS Guaraná da Amazônia Zero + toque de Tônica Zero',
+              ingredients: 'Gelo cheio + 3/4 de FYS Guaraná da Amazônia Zero + 1/4 de FYS Tônica Limão Siciliano Zero + rodela de limão.',
+              steps: 'Combine as duas versões Zero no gelo para cortar doçura e manter gás intenso.',
+              hook: 'Entrega sensação de coquetel elaborado sem álcool para segurar a noite até o final.'
+            }
+          ]
+        }
+      };
+
+      const OBJECTIONS = {
+        concorrente: {
+          title: 'Objeção: "Já tenho outra tônica / Coca / Guaraná na casa."',
+          fear: 'Empilhar duas marcas para o mesmo uso, travar capital de giro e encalhar estoque.',
+          answer: 'Eu não estou pedindo para você tirar sua linha padrão da geladeira hoje. A FYS entra com outra conta: 50% menos açúcar nos regulares, 45% menos açúcar na Tônica com toque de Limão Siciliano pronto e 10% de suco na Laranja-Pera. Você não está comprando mais um refri para brigar por centavos; está comprando um mixer que corta insumo de balcão e vende um Mocktail Zero a R$ {mock} onde hoje quem não bebe só deixa R$ 7 numa água.',
+          close: 'Coloca só o pedido enxuto de teste para 15 dias na carta expressa de sexta e sábado. Se não girar no drink e no mocktail, na próxima rota a gente ajusta ou volta só para cerveja.'
+        },
+        geladeira: {
+          title: 'Objeção: "Minha geladeira está lotada, não cabe mais uma marca."',
+          fear: 'Sacrificar espaço nobre da porta de cerveja — que é o que paga o aluguel do ponto.',
+          answer: 'Justamente por isso a FYS só trabalha com lata de 350 ml — nada de garrafa grande comendo prateleira. E para rodar drink e mocktail você não mexe na porta nobre da cerveja: ela fica na geladeira baixa de apoio ou no freezer do balcão de drinks, saindo direto para o copo com gelo por R$ {drink} ou R$ {mock} no Zero.',
+          close: 'Separa só uma fileira de 24 a 36 latas no balcão de preparo neste fim de semana e mede a margem no fechamento de domingo.'
+        },
+        desconhecida: {
+          title: 'Objeção: "Ninguém conhece nem pede FYS pelo nome."',
+          fear: 'Ficar com caixa parada na prateleira esperando alguém pedir a marca no balcão.',
+          answer: 'No balcão de refrigerante puro quase ninguém pede pelo nome mesmo — a própria FYS brinca com isso nas campanhas. Só que no bar o cliente não pede o nome do mixer: ele pede o nome do drink ou do Mocktail Zero no cardápio. E na entrega você tem o padrão e o suporte do grupo HEINEKEN no mesmo caminhão da sua cerveja.',
+          close: 'Eu já deixo pronto o texto de lousa/QR com 3 nomes de copos para o cliente pedir pelo drink, sem depender de ele conhecer a lata antes.'
+        },
+        bartender: {
+          title: 'Objeção: "Não tenho bartender caro para inventar drink."',
+          fear: 'Atrasar o atendimento no pico da sexta à noite e jogar fruta ou xarope fora.',
+          answer: 'Se você trabalha com copeiro rápido, receita complexa quebra a operação mesmo. Na metodologia CocktAIl FYS a própria lata já vem aromatizada — Tônica com toque de Limão Siciliano e Laranja-Pera com 10% de suco. É copo, gelo, uma dose padrão do estoque da casa e abrir a lata em 25 segundos.',
+          close: 'Testa hoje com quem está no balcão preparando 1 alcoólico direto no copo e 1 Mocktail Zero em menos de 30 segundos.'
+        },
+        margem: {
+          title: 'Objeção: "Refrigerante não dá margem; meu dinheiro está na cerveja."',
+          fear: 'Perder tempo gerindo item de centavos que não muda o faturamento do bar.',
+          answer: 'Lata fechada realmente dá lucro curto (cerca de R$ {pureMargin} na conta aqui). Mas em toda mesa com grupo bebendo cerveja tem 1 ou 2 pessoas querendo alternar ou sem beber álcool. Em vez de vender só água, um drink com FYS deixa cerca de R$ {drinkMargin} brutos e um Mocktail Zero deixa R$ {mockMargin} por lata — multiplicando o lucro da mesa sem abrir outro ponto de venda.',
+          close: 'Inclui 1 fardo da linha Zero junto no pedido de cerveja desta semana e mede quanto essa cadeira da mesa passa a gastar.'
+        },
+        balada: {
+          title: 'Objeção: "Meu público só quer bebida alcoólica forte ou energético."',
+          fear: 'O jovem rejeitar um refrigerante por achar careta ou infantil na mão na pista.',
+          answer: 'Por isso a entrada aqui não é cara de refri de almoço em família: 48% dos consumidores evitam excesso de açúcar, e a linha Zero é o que mais cresce na FYS. No copão leve com destilado claro, ou no Guaraná da Amazônia Zero com limão para segurar a madrugada, ela atende exatamente o jovem que quer intensidade sem o peso do açúcar em excesso.',
+          close: 'Roda só como opção de copão leve e opção Zero de pista no fim de semana, sem alterar seu carro-chefe atual.'
+        }
+      };
+
+      const state = {
+        preset: 'boteco',
+        speed: 'copeiro',
+        objection: 'geladeira',
+        activeTab: 'margin'
+      };
+
+      const els = {
+        presetBtns: document.querySelectorAll('.preset-btn'),
+        speedBtns: document.querySelectorAll('.toggle-btn'),
+        tabBtns: document.querySelectorAll('.tab-btn'),
+        tabPanes: document.querySelectorAll('.tab-pane'),
+        objectionSelect: document.getElementById('objectionSelect'),
+        canCost: document.getElementById('canCost'),
+        pureCanPrice: document.getElementById('pureCanPrice'),
+        drinkPrice: document.getElementById('drinkPrice'),
+        drinkExtraCost: document.getElementById('drinkExtraCost'),
+        mocktailPrice: document.getElementById('mocktailPrice'),
+        mocktailExtraCost: document.getElementById('mocktailExtraCost'),
+        weeklyCans: document.getElementById('weeklyCans'),
+        kpiPure: document.getElementById('kpiPure'),
+        kpiPurePct: document.getElementById('kpiPurePct'),
+        kpiDrink: document.getElementById('kpiDrink'),
+        kpiDrinkMult: document.getElementById('kpiDrinkMult'),
+        kpiMocktail: document.getElementById('kpiMocktail'),
+        kpiMocktailMult: document.getElementById('kpiMocktailMult'),
+        barPureVal: document.getElementById('barPureVal'),
+        barPureFill: document.getElementById('barPureFill'),
+        barMocktailVal: document.getElementById('barMocktailVal'),
+        barMocktailFill: document.getElementById('barMocktailFill'),
+        barDrinkVal: document.getElementById('barDrinkVal'),
+        barDrinkFill: document.getElementById('barDrinkFill'),
+        monthlyProjectionText: document.getElementById('monthlyProjectionText'),
+        starterSummary: document.getElementById('starterSummary'),
+        starterSkuList: document.getElementById('starterSkuList'),
+        drinksRuleNotice: document.getElementById('drinksRuleNotice'),
+        drinksGrid: document.getElementById('drinksGrid'),
+        pitchText: document.getElementById('pitchText'),
+        objTitle: document.getElementById('objTitle'),
+        objAnswer: document.getElementById('objAnswer'),
+        objFear: document.getElementById('objFear'),
+        objClose: document.getElementById('objClose'),
+        pdvCopyText: document.getElementById('pdvCopyText'),
+        promptOutput: document.getElementById('promptOutput'),
+        copyPromptBtn: document.getElementById('copyPromptBtn'),
+        copyPitchBtn: document.getElementById('copyPitchBtn'),
+        copyPdvBtn: document.getElementById('copyPdvBtn')
+      };
+
+      function fmtBRL(val) {
+        return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      function num(el, fallback) {
+        const parsed = parseFloat(el.value);
+        return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+      }
+
+      function applyPreset(key) {
+        const p = PRESETS[key];
+        if (!p) return;
+        state.preset = key;
+        state.speed = p.speed;
+        state.objection = p.objection;
+
+        els.canCost.value = p.canCost.toFixed(2);
+        els.pureCanPrice.value = p.pureCanPrice.toFixed(2);
+        els.drinkPrice.value = p.drinkPrice.toFixed(2);
+        els.drinkExtraCost.value = p.drinkExtraCost.toFixed(2);
+        els.mocktailPrice.value = p.mocktailPrice.toFixed(2);
+        els.mocktailExtraCost.value = p.mocktailExtraCost.toFixed(2);
+        els.weeklyCans.value = p.weeklyCans;
+        els.objectionSelect.value = p.objection;
+
+        els.presetBtns.forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.preset === key);
+        });
+        els.speedBtns.forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.speed === state.speed);
+        });
+
+        renderAll();
+      }
+
+      function renderAll() {
+        const p = PRESETS[state.preset];
+        const canCost = num(els.canCost, 3.19);
+        const purePrice = num(els.pureCanPrice, 8.00);
+        const drinkPrice = num(els.drinkPrice, 27.00);
+        const drinkExtra = num(els.drinkExtraCost, 6.00);
+        const mockPrice = num(els.mocktailPrice, 17.00);
+        const mockExtra = num(els.mocktailExtraCost, 1.50);
+        const weeklyCans = Math.max(12, num(els.weeklyCans, 96));
+
+        const pureMargin = purePrice - canCost;
+        const drinkMargin = drinkPrice - canCost - drinkExtra;
+        const mockMargin = mockPrice - canCost - mockExtra;
+
+        const purePct = purePrice > 0 ? (pureMargin / purePrice) * 100 : 0;
+        const drinkMult = pureMargin > 0 ? drinkMargin / pureMargin : 0;
+        const mockMult = pureMargin > 0 ? mockMargin / pureMargin : 0;
+
+        els.kpiPure.textContent = fmtBRL(pureMargin);
+        els.kpiPurePct.textContent = 'Margem ' + purePct.toFixed(1).replace('.', ',') + '%';
+
+        els.kpiDrink.textContent = fmtBRL(drinkMargin);
+        els.kpiDrinkMult.textContent = pureMargin > 0
+          ? drinkMult.toFixed(1).replace('.', ',') + 'x vs. lata pura'
+          : 'Configure venda > custo';
+
+        els.kpiMocktail.textContent = fmtBRL(mockMargin);
+        els.kpiMocktailMult.textContent = pureMargin > 0
+          ? mockMult.toFixed(1).replace('.', ',') + 'x vs. lata pura'
+          : 'Configure venda > custo';
+
+        const maxMargin = Math.max(1, pureMargin, drinkMargin, mockMargin);
+        const pct = function (v) {
+          return Math.max(4, Math.min(100, Math.round((Math.max(0, v) / maxMargin) * 100)));
+        };
+
+        els.barPureVal.textContent = fmtBRL(pureMargin);
+        els.barPureFill.style.width = pct(pureMargin) + '%';
+
+        els.barMocktailVal.textContent = fmtBRL(mockMargin);
+        els.barMocktailFill.style.width = pct(mockMargin) + '%';
+
+        els.barDrinkVal.textContent = fmtBRL(drinkMargin);
+        els.barDrinkFill.style.width = pct(drinkMargin) + '%';
+
+        // Monthly projection (4 weeks)
+        const monthlyCans = weeklyCans * 4;
+        const pureOnlyProfit = monthlyCans * pureMargin;
+        const mixProfit =
+          monthlyCans * 0.45 * drinkMargin +
+          monthlyCans * 0.30 * mockMargin +
+          monthlyCans * 0.25 * pureMargin;
+        const deltaProfit = mixProfit - pureOnlyProfit;
+
+        els.monthlyProjectionText.innerHTML =
+          'Com giro de <strong>' + weeklyCans + ' latas/semana (' + monthlyCans + '/mês)</strong> em <strong>' + p.label + '</strong>: vendendo apenas lata fechada, o lucro bruto seria de <strong>' + fmtBRL(pureOnlyProfit) + '</strong>. Aplicando o mix CocktAIl FYS (45% drinks + 30% mocktails Zero + 25% lata), o lucro bruto estimado sobe para <strong style="color: var(--lime);">' + fmtBRL(mixProfit) + '</strong> — um ganho incremental de <strong style="color: var(--amber);">+' + fmtBRL(deltaProfit) + '/mês</strong>.';
+
+        // Starter order
+        els.starterSummary.textContent = p.starterSummary;
+        els.starterSkuList.innerHTML = '';
+        p.starterSkus.forEach(function (sku) {
+          const li = document.createElement('li');
+          li.innerHTML = '<span>' + sku.name + '</span><span class="qty">' + sku.qty + '</span>';
+          els.starterSkuList.appendChild(li);
+        });
+
+        // Drinks grid
+        const recipes = RECIPES[state.preset][state.speed];
+        els.drinksRuleNotice.textContent = state.speed === 'copeiro'
+          ? 'Modo Copeiro Rápido ativo: exclusivamente montagem direta no copo com gelo (< 30s, zero coqueteleira).'
+          : 'Modo Bartender Fixo ativo: finalização aromática simples (< 45s) mantendo agilidade em pico de salão.';
+
+        els.drinksGrid.innerHTML = '';
+        recipes.forEach(function (r) {
+          const card = document.createElement('article');
+          card.className = 'drink-card' + (r.zero ? ' zero' : '');
+          card.innerHTML =
+            '<div class="drink-top">' +
+              '<span class="drink-type">' + r.type + '</span>' +
+              '<span class="drink-time">' + r.time + '</span>' +
+            '</div>' +
+            '<h3 class="drink-name">' + r.name + '</h3>' +
+            '<div class="drink-sku">' + r.sku + '</div>' +
+            '<div class="drink-block"><strong>Ingredientes (estoque padrão)</strong>' + r.ingredients + '</div>' +
+            '<div class="drink-block"><strong>Execução no balcão</strong>' + r.steps + '</div>' +
+            '<div class="drink-hook"><strong>Gancho B2B:</strong> ' + r.hook + '</div>';
+          els.drinksGrid.appendChild(card);
+        });
+
+        // Pitch
+        const speedPhrase = state.speed === 'copeiro'
+          ? 'sem depender de bartender nem sujar coqueteleira: tudo direto no copo com gelo em menos de 30 segundos'
+          : 'com execução limpa abaixo de 45 segundos para o seu bartender, sem comprar xarope caro nem fruta perecível';
+
+        els.pitchText.textContent =
+          '"Já que estou fechando o seu pedido de cerveja da HEINEKEN, olha uma conta rápida de margem sem mexer na sua porta principal da geladeira: a FYS entra só em lata de 350 ml com 50% menos açúcar e linha Zero (48% dos clientes já procuram isso). Em vez de brigar por ' + fmtBRL(pureMargin) + ' vendendo lata fechada, usando como mixer de drink (+18) a R$ ' + drinkPrice.toFixed(0) + ' você tira perto de ' + fmtBRL(drinkMargin) + ' por lata — e no Mocktail Zero a R$ ' + mockPrice.toFixed(0) + ' você faz ' + fmtBRL(mockMargin) + ' exatamente naquele cliente da mesa que hoje só pede água. Roda ' + speedPhrase + '. Trazemos um teste enxuto para os próximos 15 dias?"';
+
+        // Objection
+        const obj = OBJECTIONS[state.objection];
+        els.objTitle.textContent = obj.title;
+        els.objAnswer.textContent = obj.answer
+          .replace('{drink}', drinkPrice.toFixed(0))
+          .replace('{mock}', mockPrice.toFixed(0))
+          .replace('{pureMargin}', pureMargin.toFixed(2).replace('.', ','))
+          .replace('{drinkMargin}', drinkMargin.toFixed(2).replace('.', ','))
+          .replace('{mockMargin}', mockMargin.toFixed(2).replace('.', ','));
+        els.objFear.textContent = obj.fear;
+        els.objClose.textContent = obj.close;
+
+        // PDV copy
+        els.pdvCopyText.textContent = p.pdvCopy;
+
+        // Dynamic prompt
+        const speedLabel = state.speed === 'copeiro'
+          ? 'Copeiro rápido sem bartender (apenas montagem direta no copo < 30s, proibido coqueteleira)'
+          : 'Bartender fixo (execução ágil < 45s, sem desperdício de xaropes artesanais)';
+
+        els.promptOutput.textContent =
+          'Atue como Copiloto B2B CocktAIl FYS preparando o vendedor de portfólio do grupo HEINEKEN.\n\n' +
+          'CONTEXTO DO PONTO DE VENDA:\n' +
+          '- Perfil da casa: ' + p.label + '\n' +
+          '- Estrutura de balcão: ' + speedLabel + '\n' +
+          '- Premissas ilustrativas configuradas pelo vendedor:\n' +
+          '  * Custo referência da lata FYS: ' + fmtBRL(canCost) + '\n' +
+          '  * Venda lata pura: ' + fmtBRL(purePrice) + ' (lucro bruto est.: ' + fmtBRL(pureMargin) + ')\n' +
+          '  * Drink com FYS (+18): venda ' + fmtBRL(drinkPrice) + ' / insumos extras ' + fmtBRL(drinkExtra) + ' (lucro bruto est.: ' + fmtBRL(drinkMargin) + ')\n' +
+          '  * Mocktail FYS Zero: venda ' + fmtBRL(mockPrice) + ' / guarnição ' + fmtBRL(mockExtra) + ' (lucro bruto est.: ' + fmtBRL(mockMargin) + ')\n' +
+          '  * Giro semanal estimado: ' + weeklyCans + ' latas/semana\n' +
+          '- Principal objeção prevista do dono: ' + obj.title.replace('Objeção: ', '') + '\n\n' +
+          'REGRAS OBRIGATÓRIAS:\n' +
+          '1. Escreva sempre HEINEKEN em maiúsculas e FYS como nome da marca.\n' +
+          '2. Baseie diferenciais do produto apenas nos fatos da live oficial (350 ml, sem cola, 50% menos açúcar nos regulares, 45% na Tônica Limão Siciliano, 10% suco na Laranja-Pera, Guaraná da Amazônia líder, Zero = 15% do volume).\n' +
+          '3. Entregue 2 drinks rápidos (+18, com destilado genérico sem citar marca concorrente) + 1 Mocktail Zero Álcool obrigatório.\n' +
+          '4. Reforce o papel de recrutamento geracional: conquistar o jovem adulto no bar/noite para formar memória de marca sem custo comercial adicional.\n' +
+          '5. Marque qualquer cálculo de preço/margem como [Estimativa ilustrativa configurável] e inclua aviso de consumo responsável (+18).\n\n' +
+          'GERE AGORA:\n' +
+          '1) Leitura do PDV e pedido inicial de teste (15 dias);\n' +
+          '2) Argumento de caixa com comparativo de lucro bruto;\n' +
+          '3) Carta expressa de 3 sugestões adaptada ao balcão;\n' +
+          '4) Pitch de 45s + resposta seca à objeção + texto curto de PDV no tom autoirônico da FYS.';
+      }
+
+      // Bindings
+      els.presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyPreset(btn.dataset.preset);
+        });
+      });
+
+      els.speedBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.speed = btn.dataset.speed;
+          els.speedBtns.forEach(function (b) {
+            b.classList.toggle('active', b.dataset.speed === state.speed);
+          });
+          renderAll();
+        });
+      });
+
+      els.objectionSelect.addEventListener('change', function () {
+        state.objection = els.objectionSelect.value;
+        renderAll();
+      });
+
+      [
+        els.canCost,
+        els.pureCanPrice,
+        els.drinkPrice,
+        els.drinkExtraCost,
+        els.mocktailPrice,
+        els.mocktailExtraCost,
+        els.weeklyCans
+      ].forEach(function (input) {
+        input.addEventListener('input', renderAll);
+      });
+
+      els.tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.activeTab = btn.dataset.tab;
+          els.tabBtns.forEach(function (b) {
+            b.classList.toggle('active', b.dataset.tab === state.activeTab);
+          });
+          els.tabPanes.forEach(function (pane) {
+            pane.classList.toggle('active', pane.id === 'tab-' + state.activeTab);
+          });
+        });
+      });
+
+      function copyWithFeedback(btn, text, defaultLabel) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = 'Copiado!';
+            setTimeout(function () { btn.textContent = defaultLabel; }, 1600);
+          });
+        }
+      }
+
+      els.copyPromptBtn.addEventListener('click', function () {
+        copyWithFeedback(els.copyPromptBtn, els.promptOutput.textContent, 'Copiar Prompt');
+      });
+      els.copyPitchBtn.addEventListener('click', function () {
+        copyWithFeedback(els.copyPitchBtn, els.pitchText.textContent, 'Copiar Pitch');
+      });
+      els.copyPdvBtn.addEventListener('click', function () {
+        copyWithFeedback(els.copyPdvBtn, els.pdvCopyText.textContent, 'Copiar Texto PDV');
+      });
+
+      applyPreset('boteco');
+    })();
+  </script>
+</body>
+</html>
